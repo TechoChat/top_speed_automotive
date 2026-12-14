@@ -16,6 +16,10 @@ echo "Extracting Flutter SDK..."
 
 tar -xf /tmp/flutter.tar.xz -C /tmp
 
+# Fix Git dubious ownership error in Vercel
+echo "Configuring Git safe directory..."
+git config --global --add safe.directory "${FLUTTER_DIR}"
+
 export PATH="${FLUTTER_DIR}/bin:${PATH}"
 
 echo "Flutter version:"
